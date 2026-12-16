@@ -1,0 +1,22 @@
+export const currency = "₹"
+export const defaultPrice = 30
+
+export const ingredientPrices = {
+  "chicken": 150,
+  "chicken breast": 180,
+  "beef": 300,
+  "pork": 250,
+  "salmon": 400,
+  "prawns": 350,
+  "egg": 8,
+  "eggs": 8,
+  "milk": 30,
+  "butter": 60,
+  "cheese": 100,
+  "rice": 60,
+  "olive oil": 120,
+  "garlic": 20,
+  "onion": 15,
+  "tomato": 20,
+  "potatoes": 25
+}

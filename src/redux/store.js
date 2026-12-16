@@ -5,6 +5,8 @@ import planSlice from "./slices/planSlice"
 import storageMiddleware from "./storageMiddleware"
 import pantrySlice from "./slices/pantrySlice"
 import themeSlice from "./slices/themeSlice"
+import budgetSlice from "./slices/budgetSlice"
+import goalsSlice from "./slices/goalsSlice"
 
 
 
@@ -16,7 +18,9 @@ const store = configureStore({
     favouritesReducer: favouritesSlice,
     planReducer: planSlice,
     pantryReducer: pantrySlice,
-    themeReducer: themeSlice
+    themeReducer: themeSlice,
+    budgetReducer: budgetSlice,
+    goalsReducer: goalsSlice
 
   },
   preloadedState: saved || undefined,

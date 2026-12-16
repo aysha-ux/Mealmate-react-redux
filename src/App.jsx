@@ -12,6 +12,7 @@ import { useSelector } from "react-redux"
 import ErrorBoundary from "./Components/ErrorBoundary"
 
 
+
 function App() {
   const mode = useSelector(state => state.themeReducer.mode)
   const Home = lazy(() => import("./Pages/Home"))
@@ -21,6 +22,8 @@ const Planner = lazy(() => import("./Pages/Planner"))
 const Grocery = lazy(() => import("./Pages/Grocery"))
 const Pantry = lazy(() => import("./Pages/Pantry"))
 const PageNotFound = lazy(() => import("./Pages/PageNotFound"))
+const Landing = lazy(() => import("./Pages/Landing"))
+
 
 
   useEffect(() => {
@@ -33,13 +36,15 @@ const PageNotFound = lazy(() => import("./Pages/PageNotFound"))
 <ErrorBoundary>
   <Suspense fallback={<h4 className="text-center mt-5">Loading...</h4>}>
      <Routes>
-        <Route path="/" element={<Home />} />
+      <Route path="/recipes" element={<Home />} />
+
         <Route path="/view/:id" element={<View />} />
         <Route path="/*" element={<PageNotFound />} />
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/planner" element={<Planner />} />
         <Route path="/grocery" element={<Grocery />} />
         <Route path="/pantry" element={<Pantry />} />
+        <Route path="/" element={<Landing />} />
 
       </Routes>
   </Suspense>

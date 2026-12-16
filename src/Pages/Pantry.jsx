@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { Link } from "react-router-dom"
 import { addIngredient, removeIngredient, findMatches } from "../redux/slices/pantrySlice"
+import { commonIngredients } from "../utils/commonIngredients"
 
 function Pantry() {
   const dispatch = useDispatch()
@@ -27,6 +28,23 @@ function Pantry() {
         />
         <button onClick={handleAdd} className="btn btn-success">Add</button>
       </div>
+      <div className="mb-3">
+  {Object.entries(commonIngredients).map(([group, list]) => (
+    <div key={group} className="mb-2">
+      <small className="text-muted me-2">{group}:</small>
+      {list.map(name => (
+        <button
+          key={name}
+          onClick={() => dispatch(addIngredient(name))}
+          disabled={items.includes(name)}
+          className="btn btn-sm btn-outline-success me-1 mb-1"
+        >
+          + {name}
+        </button>
+      ))}
+    </div>
+  ))}
+</div>
 
       <div className="mb-3">
         {items.map(item => (

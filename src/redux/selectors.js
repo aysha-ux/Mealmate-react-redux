@@ -2,6 +2,7 @@ import { createSelector } from "@reduxjs/toolkit"
 import { days, slots } from "./slices/planSlice"
 import { getIngredients } from "../utils/getIngredients"
 import { caloriesByCategory } from "../utils/calories"
+import { ingredientPrices, defaultPrice } from "../utils/prices"
 
 const selectPlan = state => state.planReducer.present
 
@@ -35,4 +36,9 @@ export const selectDailyCalories = createSelector([selectPlan], (plan) =>
     })
     return { day: day.slice(0, 3), calories }
   })
+)
+
+export const selectGroceryCost = createSelector([selectGroceryList], (list) =>
+  list.reduce((total, item) =>
+    total + (ingredientPrices[item.name.toLowerCase()] || defaultPrice), 0)
 )
