@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit"
 
 const budgetSlice = createSlice({
   name: "budget",
-  initialState: { weekly: 1000 },
+initialState: { weekly: 2000 },
   reducers: {
     setBudget: (state, action) => {
       state.weekly = Number(action.payload)

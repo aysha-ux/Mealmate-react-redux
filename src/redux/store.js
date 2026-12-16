@@ -7,6 +7,7 @@ import pantrySlice from "./slices/pantrySlice"
 import themeSlice from "./slices/themeSlice"
 import budgetSlice from "./slices/budgetSlice"
 import goalsSlice from "./slices/goalsSlice"
+import authSlice from "./slices/authSlice"
 
 
 
@@ -20,7 +21,8 @@ const store = configureStore({
     pantryReducer: pantrySlice,
     themeReducer: themeSlice,
     budgetReducer: budgetSlice,
-    goalsReducer: goalsSlice
+    goalsReducer: goalsSlice,
+    authReducer: authSlice
 
   },
   preloadedState: saved || undefined,

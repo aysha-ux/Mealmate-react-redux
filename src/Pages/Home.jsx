@@ -4,6 +4,8 @@ import Swal from "sweetalert2"
 import { addToFavourites } from "../redux/slices/favouritesSlice"
 import { useEffect, useState } from "react"
 import { fetchRecipes, fetchCategories, fetchByCategory, selectAllRecipes } from "../redux/slices/recipeSlice"
+import axios from "axios"
+import { addToPlan, days, slots } from "../redux/slices/planSlice"
 
 function Home() {
   const dispatch = useDispatch()
@@ -12,15 +14,65 @@ function Home() {
   const allRecipes = useSelector(selectAllRecipes)
   const [searchText, setSearchText] = useState("")
   const [sortType, setSortType] = useState("")
+const [suggestions, setSuggestions] = useState([])
+
+useEffect(() => {
+  if (searchText.trim().length < 2) {
+    setSuggestions([])
+    return
+  }
+  const timer = setTimeout(async () => {
+    try {
+      const result = await axios.get(`https://www.themealdb.com/api/json/v1/1/search.php?s=${searchText}`)
+      setSuggestions((result.data.meals || []).slice(0, 6))
+    } catch (error) {
+      setSuggestions([])
+    }
+  }, 400)
+  return () => clearTimeout(timer)
+}, [searchText])
+
+  const handleAddToPlan = async (item) => {
+  const { value } = await Swal.fire({
+    title: "Add to plan",
+    html: `
+      <select id="day" class="form-select mb-2">${days.map(d => `<option>${d}</option>`).join("")}</select>
+      <select id="slot" class="form-select">${slots.map(s => `<option>${s}</option>`).join("")}</select>
+    `,
+    showCancelButton: true,
+    confirmButtonText: "Add",
+    preConfirm: () => ({
+      day: document.getElementById("day").value,
+      slot: document.getElementById("slot").value
+    })
+  })
+
+  if (value) {
+    let meal = item
+    if (!item.strIngredient1) {
+      const result = await axios.get(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${item.idMeal}`)
+      meal = result.data.meals[0]
+    }
+    dispatch(addToPlan({ day: value.day, slot: value.slot, meal }))
+    Swal.fire(`Added to ${value.day} ${value.slot}`, "", "success")
+  }
+}
 
   useEffect(() => {
     dispatch(fetchRecipes())
     dispatch(fetchCategories())
   }, [])
 
-  const handleSearch = () => {
-    dispatch(fetchRecipes(searchText))
-  }
+ const handleSearch = () => {
+  setSuggestions([])
+  dispatch(fetchRecipes(searchText))
+}
+
+const handleSelect = (name) => {
+  setSearchText(name)
+  setSuggestions([])
+  dispatch(fetchRecipes(name))
+}
 
   const handleCategory = (category) => {
     if (category) {
@@ -50,12 +102,31 @@ function Home() {
       {error && <h4 className="text-center text-danger">{error}</h4>}
 
       <div className="d-flex flex-wrap gap-2 mb-4">
-        <input
-          type="text"
-          className="form-control w-auto flex-grow-1"
-          placeholder="Search recipes..."
-          onChange={(e) => setSearchText(e.target.value)}
-        />
+       <div className="position-relative flex-grow-1">
+  <input
+    type="text"
+    className="form-control"
+    placeholder="Search recipes..."
+    value={searchText}
+    onChange={(e) => setSearchText(e.target.value)}
+    onKeyDown={(e) => e.key == "Enter" && handleSearch()}
+  />
+  {suggestions.length > 0 && (
+    <ul className="list-group position-absolute w-100 shadow" style={{ zIndex: 10 }}>
+      {suggestions.map(item => (
+        <li
+          key={item.idMeal}
+          onClick={() => handleSelect(item.strMeal)}
+          className="list-group-item list-group-item-action d-flex align-items-center"
+          style={{ cursor: "pointer" }}
+        >
+          <img src={item.strMealThumb} alt="" width="32" height="32" className="rounded me-2" style={{ objectFit: "cover" }} />
+          {item.strMeal}
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
         <button onClick={handleSearch} className="btn btn-success">Search</button>
         <select className="form-select w-auto" onChange={(e) => handleCategory(e.target.value)}>
           <option value="">All Categories</option>
@@ -76,9 +147,11 @@ function Home() {
               <div className="card-body">
                 <h6>{item.strMeal}</h6>
                 {item.strCategory && <p className="text-muted">{item.strCategory}</p>}
-                <Link to={`/view/${item.idMeal}`} className="btn btn-sm btn-success">View</Link>
-                <button onClick={() => handleFavourite(item)} className="btn btn-sm btn-outline-danger ms-2">Favourite</button>
-              </div>
+<div className="d-flex flex-wrap gap-1">
+  <Link to={`/view/${item.idMeal}`} className="btn btn-sm btn-outline-success">View</Link>
+  <button onClick={() => handleAddToPlan(item)} className="btn btn-sm btn-success">+ Plan</button>
+  <button onClick={() => handleFavourite(item)} className="btn btn-sm btn-outline-danger">Favourite</button>
+</div>              </div>
             </div>
           </div>
         ))}
