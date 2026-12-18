@@ -3,7 +3,7 @@
 Plan your week, build your grocery list, and stay on budget.
 Built with **React, Redux Toolkit and TheMealDB API**.
 
-**Live demo:** [<your Vercel link>](https://mealmate-react-redux.vercel.app/)
+**Live demo:** [Open MealMate](https://mealmate-react-redux.vercel.app/)
 
 ## Screenshots
 
