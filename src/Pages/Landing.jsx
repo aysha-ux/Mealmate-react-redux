@@ -51,9 +51,15 @@ function Landing() {
         </div>
       </div>
 
+      <div className="quote-strip text-center py-5 my-4">
+  <h2 className="fw-bold px-3">
+    Cook what you have. <span className="brand-text">Buy only what you need.</span>
+  </h2>
+</div>
+
       <div className="container py-5">
         <h2 className="text-center fw-bold mb-5">Meal planning, made simple.</h2>
-        <div className="row text-center">
+        <div className="row text-center shadow p-5">
           {steps.map(step => (
             <div key={step.no} className="col-md-4 mb-4">
               <div className="step-no">{step.no}</div>
@@ -65,7 +71,7 @@ function Landing() {
       </div>
 
       <div className="container py-5">
-        <h2 className="text-center fw-bold mb-5">Why MealMate</h2>
+        <h2 className="text-center fw-bold mb-5 ">Why MealMate</h2>
         <div className="row">
           {features.map(item => (
             <div key={item.title} className="col-md-4 mb-4">

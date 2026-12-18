@@ -11,6 +11,7 @@ import { lazy, Suspense, useEffect } from "react"
 import { useSelector } from "react-redux"
 import ErrorBoundary from "./Components/ErrorBoundary"
 import ProtectedRoute from "./Components/ProtectedRoute"
+import Chatbot from "./Components/Chatbot"
 
 
 
@@ -53,6 +54,7 @@ function App() {
           </Routes>
         </Suspense>
       </ErrorBoundary>
+      <Chatbot />
 
 
     </>

@@ -64,3 +64,34 @@ body { background-color: var(--bs-tertiary-bg); }
   background: var(--brand); color: white; font-weight: 700; font-size: 22px;
   display: flex; align-items: center; justify-content: center; margin: 0 auto;
 }
+
+.quote-strip { background: #eef7e0; }
+[data-bs-theme="dark"] .quote-strip { background: #243016; }
+
+.chat-fab { position: fixed; bottom: 16px; right: 16px; width: 56px; height: 56px; font-size: 22px; z-index: 1050; }
+
+.chatbot {
+  position: fixed;
+  bottom: 84px;
+  right: 16px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 100px);
+  display: flex;
+  flex-direction: column;
+  z-index: 1050;
+}
+.chatbot:hover { transform: none; }
+
+.chat-body { flex: 1; min-height: 120px; height: 280px; overflow-y: auto; }
+.chat-bubble { padding: 8px 12px; border-radius: 14px; max-width: 85%; font-size: 14px; }
+
+.chat-chips { display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; }
+.chat-chips .btn { flex-shrink: 0; }
+.chat-chips { scrollbar-width: thin; }
+.chatbot:hover { transform: none; }
+.chat-bubble { padding: 8px 12px; border-radius: 14px; max-width: 85%; font-size: 14px; }
+
+.drop-cell { min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; transition: background 0.2s; }
+.drop-over { background: #eef7e0; }
+[data-bs-theme="dark"] .drop-over { background: #243016; }

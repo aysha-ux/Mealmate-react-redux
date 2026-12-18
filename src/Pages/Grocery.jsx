@@ -1,16 +1,17 @@
 import { useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { selectGroceryList, selectGroceryCost } from "../redux/selectors"
+import { selectToBuy, selectAlreadyHave, selectToBuyCost } from "../redux/selectors"
 import { setBudget } from "../redux/slices/budgetSlice"
 import { currency } from "../utils/prices"
 
 function Grocery() {
-  const groceryList = useSelector(selectGroceryList)
-  const [checked, setChecked] = useState([])
   const dispatch = useDispatch()
-  const cost = useSelector(selectGroceryCost)
+  const groceryList = useSelector(selectToBuy)
+  const haveList = useSelector(selectAlreadyHave)
+  const cost = useSelector(selectToBuyCost)
   const budget = useSelector(state => state.budgetReducer.weekly)
-  const percent = Math.min((cost / budget) * 100, 100)
+  const [checked, setChecked] = useState([])
+const percent = budget > 0 ? Math.min((cost / budget) * 100, 100) : 0
 
   const handleCheck = (name) => {
     if (checked.includes(name)) {
@@ -30,7 +31,7 @@ function Grocery() {
             <input
               type="number"
               className="form-control w-auto"
-              value={budget}
+value={budget || ""}
               onChange={(e) => dispatch(setBudget(e.target.value))}
             />
           </div>
@@ -72,7 +73,16 @@ function Grocery() {
           ))}
         </ul>
       ) : (
-        <h5 className="text-center">Plan some meals first</h5>
+        <h5 className="text-center">
+          {haveList.length > 0 ? "You already have everything!" : "Plan some meals first"}
+        </h5>
+      )}
+
+      {haveList.length > 0 && (
+        <div className="mt-4">
+          <h6 className="text-muted">Already in your pantry ({haveList.length})</h6>
+          <p className="text-muted">{haveList.map(item => item.name).join(", ")}</p>
+        </div>
       )}
     </div>
   )

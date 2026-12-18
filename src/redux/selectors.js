@@ -42,3 +42,20 @@ export const selectGroceryCost = createSelector([selectGroceryList], (list) =>
   list.reduce((total, item) =>
     total + (ingredientPrices[item.name.toLowerCase()] || defaultPrice), 0)
 )
+
+import { hasIngredient } from "../utils/pantryMatch"
+
+const selectPantryItems = state => state.pantryReducer.items
+
+export const selectToBuy = createSelector([selectGroceryList, selectPantryItems], (list, pantry) =>
+  list.filter(item => !hasIngredient(pantry, item.name))
+)
+
+export const selectAlreadyHave = createSelector([selectGroceryList, selectPantryItems], (list, pantry) =>
+  list.filter(item => hasIngredient(pantry, item.name))
+)
+
+export const selectToBuyCost = createSelector([selectToBuy], (list) =>
+  list.reduce((total, item) =>
+    total + (ingredientPrices[item.name.toLowerCase()] || defaultPrice), 0)
+)

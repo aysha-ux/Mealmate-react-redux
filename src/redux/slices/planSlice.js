@@ -109,6 +109,15 @@ const planSlice = createSlice({
   state.past.push(current(state.present))
   state.future = []
   state.present = JSON.parse(JSON.stringify(emptyPlan))
+},
+moveMeal: (state, action) => {
+  const { from, to } = action.payload
+  if (from.day == to.day && from.slot == to.slot) return
+  state.past.push(current(state.present))
+  state.future = []
+  const moving = state.present[from.day][from.slot]
+  state.present[from.day][from.slot] = state.present[to.day][to.slot]
+  state.present[to.day][to.slot] = moving
 }
   },
   extraReducers: (builder) => {
@@ -122,6 +131,6 @@ action.payload.picks.forEach(({ day, slot, meal }) => {
 }
 })
 
-export const { addToPlan, removeFromPlan, undo, redo, clearPlan } = planSlice.actions
+export const { addToPlan, removeFromPlan, undo, redo, clearPlan, moveMeal } = planSlice.actions
 export { days, slots }
 export default planSlice.reducer

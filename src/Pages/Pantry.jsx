@@ -68,7 +68,14 @@ function Pantry() {
               <img src={item.strMealThumb} className="card-img-top" alt={item.strMeal} />
               <div className="card-body">
                 <h6>{item.strMeal}</h6>
-                <p className="text-success">Uses {item.matches} of {items.length} ingredients</p>
+               <p className="text-success mb-1">
+  {item.missing.length == 0 ? "You have everything!" : `Missing ${item.missing.length} of ${item.total}`}
+</p>
+{item.missing.length > 0 && (
+  <small className="text-muted d-block mb-2">
+    Need: {item.missing.slice(0, 4).join(", ")}{item.missing.length > 4 && "..."}
+  </small>
+)}
                 <Link to={`/view/${item.idMeal}`} className="btn btn-sm btn-success">View</Link>
               </div>
             </div>

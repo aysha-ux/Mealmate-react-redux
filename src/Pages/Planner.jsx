@@ -8,6 +8,8 @@ import { useState } from "react"
 import Swal from "sweetalert2"
 import { setBudget } from "../redux/slices/budgetSlice"
 import { currency } from "../utils/prices"
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd"
+import { moveMeal } from "../redux/slices/planSlice"
 
 function Planner() {
   const dispatch = useDispatch()
@@ -18,6 +20,16 @@ function Planner() {
   const budget = useSelector(state => state.budgetReducer.weekly)
 const cost = useSelector(selectGroceryCost)
 const isEmpty = days.every(day => slots.every(slot => !plan[day][slot]))
+
+const handleDragEnd = (result) => {
+  if (!result.destination) return
+  const [fromDay, fromSlot] = result.source.droppableId.split("|")
+  const [toDay, toSlot] = result.destination.droppableId.split("|")
+  dispatch(moveMeal({
+    from: { day: fromDay, slot: fromSlot },
+    to: { day: toDay, slot: toSlot }
+  }))
+}
 
 const handleClear = async () => {
   const result = await Swal.fire({
@@ -55,21 +67,25 @@ const handleClear = async () => {
             <option>Seafood</option>
             <option>Chicken</option>
           </select>
-          <input
-            type="number"
-            className="form-control w-auto"
-            value={calorieTarget}
-            onChange={(e) => dispatch(setCalorieTarget(e.target.value))}
-          />
+         <input
+  type="number"
+  min="0"
+  className="form-control w-auto"
+  placeholder="0"
+  value={calorieTarget || ""}
+  onChange={(e) => dispatch(setCalorieTarget(e.target.value))}
+/>
           <span className="align-self-center">kcal / day</span>
            <div className="input-group w-auto">
   <span className="input-group-text">{currency}</span>
-  <input
-    type="number"
-    className="form-control"
-    value={budget}
-    onChange={(e) => dispatch(setBudget(e.target.value))}
-  />
+ <input
+  type="number"
+  min="0"
+  className="form-control"
+  placeholder="0"
+  value={budget || ""}
+  onChange={(e) => dispatch(setBudget(e.target.value))}
+/>
   <span className="input-group-text">budget / week</span>
 </div>
         </div>
@@ -86,43 +102,66 @@ const handleClear = async () => {
         <p className={cost > budget ? "text-danger fw-semibold" : "text-success fw-semibold"}>
   Estimated grocery cost: {currency}{cost} of {currency}{budget}
 </p>
-        <table className="table table-bordered text-center align-middle">
-          <thead>
-            <tr>
-              <th>Day</th>
-              {slots.map(s => <th key={s} className="text-capitalize">{s}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {days.map(day => (
-              <tr key={day}>
-                <td className="fw-bold">{day}</td>
-                {slots.map(slot => (
-                  <td key={slot}>
+       <DragDropContext onDragEnd={handleDragEnd}>
+        <p className="text-muted small">Tip: drag a meal to another slot to move or swap it.</p>
+  <table className="table table-bordered text-center align-middle">
+    <thead>
+      <tr>
+        <th>Day</th>
+        {slots.map(s => <th key={s} className="text-capitalize">{s}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {days.map(day => (
+        <tr key={day}>
+          <td className="fw-bold">{day}</td>
+          {slots.map(slot => (
+            <td key={slot}>
+              <Droppable droppableId={`${day}|${slot}`}>
+                {(provided, snapshot) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.droppableProps}
+                    className={`drop-cell ${snapshot.isDraggingOver ? "drop-over" : ""}`}
+                  >
                     {plan[day][slot] ? (
-                     <>
-  <Link to={`/view/${plan[day][slot].idMeal}`}>
-    <img
-      src={plan[day][slot].strMealThumb}
-      alt={plan[day][slot].strMeal}
-      width="60"
-      height="60"
-      className="rounded mb-1"
-      style={{ objectFit: "cover" }}
-    />
-  </Link>
-  <br />
-  <small className="fw-semibold">{plan[day][slot].strMeal}</small>
-  <br />
-  <button onClick={() => dispatch(removeFromPlan({ day, slot }))} className="btn btn-sm btn-danger mt-1">Remove</button>
-</>
+                      <Draggable draggableId={`${day}|${slot}`} index={0}>
+                        {(drag, dragSnapshot) => (
+                          <div
+                            ref={drag.innerRef}
+                            {...drag.draggableProps}
+                            {...drag.dragHandleProps}
+                            className={dragSnapshot.isDragging ? "bg-body rounded shadow p-2" : ""}
+                          >
+                            <Link to={`/view/${plan[day][slot].idMeal}`}>
+                              <img
+                                src={plan[day][slot].strMealThumb}
+                                alt={plan[day][slot].strMeal}
+                                width="60"
+                                height="60"
+                                className="rounded mb-1"
+                                style={{ objectFit: "cover" }}
+                              />
+                            </Link>
+                            <br />
+                            <small className="fw-semibold">{plan[day][slot].strMeal}</small>
+                            <br />
+                            <button onClick={() => dispatch(removeFromPlan({ day, slot }))} className="btn btn-sm btn-danger mt-1">Remove</button>
+                          </div>
+                        )}
+                      </Draggable>
                     ) : "-"}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                    {provided.placeholder}
+                  </div>
+                )}
+              </Droppable>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</DragDropContext>
       </div>
 
       <h5 className="mt-5">Estimated Calories per Day</h5>
