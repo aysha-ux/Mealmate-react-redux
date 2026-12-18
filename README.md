@@ -1,16 +1,73 @@
-# React + Vite
+# MealMate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plan your week, build your grocery list, and stay on budget.
+Built with **React, Redux Toolkit and TheMealDB API**.
 
-Currently, two official plugins are available:
+**Live demo:** <your Vercel link>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
 
-## React Compiler
+### Landing page
+![Landing page](./screenshots/landing.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Recipes
+![Recipes page](./screenshots/recipes.png)
 
-## Expanding the ESLint configuration
+### Chatbot assistant
+![Chatbot](./screenshots/chatbot.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Smart grocery list with budget
+![Grocery list](./screenshots/grocery.png)
+
+### Cook from my fridge (Pantry)
+![Pantry](./screenshots/pantry.png)
+
+### Weekly planner with drag and drop
+![Planner](./screenshots/planner.png)
+
+## Features
+- Weekly meal planner with drag and drop (move or swap meals)
+- "Generate my week" that plans meals within your budget and diet
+- Smart grocery list: merges duplicate ingredients, adds up quantities, and skips what's in your pantry- Cook from my fridge: recipes ranked by fewest missing ingredients
+- Estimated cost vs weekly budget, and daily calories chart
+- Undo / redo for the plan
+- Chatbot that controls the app (try "add pasta to Monday dinner")
+- Search with suggestions, category filter and sort
+- Favourites, dark mode, login and register (demo)
+
+## Chatbot commands
+- `add pasta to Monday dinner`
+- `generate my week`
+- `set budget to 3000`
+- `set diet to vegan`
+- `undo`, `clear plan`
+- `show grocery list`
+
+## Redux concepts used
+| Concept | Where |
+|---|---|
+| `createSlice` (8 slices) | recipe, favourites, plan, pantry, theme, budget, goals, auth || `createAsyncThunk` + axios | recipes, categories, generate week, pantry matcher |
+| `createSelector` | grocery list, cost, daily calories |
+| `createEntityAdapter` | normalized recipe state |
+| Custom middleware | saves state to `localStorage` |
+| Undo / redo | past, present, future state in `planSlice` |
+| Protected routes | login with `authSlice` |
+
+## Tech stack
+React, Redux Toolkit, React Router, Bootstrap, FontAwesome, SweetAlert2, Recharts, @hello-pangea/dnd, Vite
+
+## Run locally
+```bash
+git clone <your repo link>
+cd <repo folder>
+npm install
+npm run dev
+```
+
+## Notes
+- Recipes come from the free [TheMealDB](https://www.themealdb.com/api.php) API.
+- Prices and calories are **estimates**, because the API has no price data.
+- Login is a **demo** that stores accounts in the browser. A real backend (Node, Express, MongoDB) is planned.
+
+## Author
+<Your name> | <LinkedIn link>

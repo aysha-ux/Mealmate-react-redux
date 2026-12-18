@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { selectToBuy, selectAlreadyHave, selectToBuyCost } from "../redux/selectors"
 import { setBudget } from "../redux/slices/budgetSlice"
 import { currency } from "../utils/prices"
+import { mergeMeasures } from "../utils/mergeMeasures"
 
 function Grocery() {
   const dispatch = useDispatch()
@@ -67,7 +68,7 @@ value={budget || ""}
                 onError={(e) => e.target.style.display = "none"}
               />
               <span className={checked.includes(item.name) ? "text-decoration-line-through text-muted" : ""}>
-                {item.name} {item.measures.length > 0 && `- ${item.measures.join(" + ")}`}
+{item.name} {item.measures.length > 0 && `- ${mergeMeasures(item.measures)}`}
               </span>
             </li>
           ))}

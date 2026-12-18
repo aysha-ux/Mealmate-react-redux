@@ -30,7 +30,7 @@ function Landing() {
 
   return (
     <>
-      <div className="container py-5">
+      <div className="container py-5 mt-4">
         <div className="row align-items-center">
           <div className="col-lg-6 mb-5 mb-lg-0">
             <span className="pill">YOUR 7-DAY MEAL PLAN, IN SECONDS</span>
@@ -42,8 +42,8 @@ function Landing() {
           <div className="col-lg-6">
             <div className="row g-3">
               {recipes.slice(0, 6).map(item => (
-                <div key={item.idMeal} className="col-4">
-                  <img src={item.strMealThumb} alt={item.strMeal} className="hero-img" />
+                <div key={item.idMeal} className="col-4 ">
+                  <img src={item.strMealThumb} alt={item.strMeal} className="hero-img shadow" />
                 </div>
               ))}
             </div>
