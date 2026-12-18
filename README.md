@@ -3,7 +3,7 @@
 Plan your week, build your grocery list, and stay on budget.
 Built with **React, Redux Toolkit and TheMealDB API**.
 
-**Live demo:** <your Vercel link>
+**Live demo:** [<your Vercel link>](https://mealmate-react-redux.vercel.app/)
 
 ## Screenshots
 
@@ -58,8 +58,8 @@ React, Redux Toolkit, React Router, Bootstrap, FontAwesome, SweetAlert2, Rechart
 
 ## Run locally
 ```bash
-git clone <your repo link>
-cd <repo folder>
+git clone https://github.com/aysha-ux/Mealmate-react-redux
+cd mealmate
 npm install
 npm run dev
 ```
@@ -70,4 +70,5 @@ npm run dev
 - Login is a **demo** that stores accounts in the browser. A real backend (Node, Express, MongoDB) is planned.
 
 ## Author
-<Your name> | <LinkedIn link>
+Aysha Rayya | www.linkedin.com/in/aysha-rayya
+
